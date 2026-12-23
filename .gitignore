@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+key.properties
