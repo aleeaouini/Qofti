@@ -18,7 +18,7 @@ Payment is cash on delivery.
 **Customer app**
 - Product catalog, search, categories, product details
 - Cart and promo codes
-- Phone login with 
+- Phone login  
 - Multiple saved addresses (Home, Work, Other), each pinned on a map and restricted to the delivery zone
 - Ordering with a delivery time slot (morning, afternoon, evening), order tracking and history
 - Ratings and reviews on delivered orders
@@ -74,7 +74,6 @@ cd qofti_front
 flutter pub get
 flutter run -d chrome
 ```
-In development, the OTP code is printed in the API console.
 
 ## Screenshots
 
