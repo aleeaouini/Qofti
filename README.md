@@ -1,49 +1,86 @@
-# Qofti
+#  Qofti
 
-Application mobile de livraison de fruits et légumes pour Jedaida (Tunisie).
-Paiement en cash à la livraison.
+A mobile app for delivering **fresh fruits and vegetables** in Jedaida, Tunisia.
+Payment is cash on delivery.
 
-## Contenu
-| Dossier | Description | Technologie |
+🎬 **Demo:** [Watch the trailer on YouTube](https://www.youtube.com/watch?v=1ynRowypDC4)
+
+## Project structure
+
+| Folder | Description | Tech |
 |---|---|---|
-| `qofti_front` | Application client | Flutter |
-| `qofti_back` | API REST | Node.js, Express, PostgreSQL |
-| `qofti_admin` | Panneau d'administration web | React, TypeScript, Vite |
+| `qofti_front` | Customer mobile app | Flutter |
+| `qofti_back` | REST API | Node.js, Express, PostgreSQL |
+| `qofti_admin` | Web admin panel | React, TypeScript, Vite |
 
-## Fonctionnalités
-- Catalogue, recherche, catégories, détail produit
-- Panier, codes promo gérés depuis l'admin
-- Connexion par téléphone , plusieurs adresses avec position sur carte
-- Commande avec créneau, suivi du statut, historique, avis
-- Admin : commandes, produits et stock, codes promo, avis
-- Prix, stock et promos calculés côté serveur
+## Features
 
-## Lancer le projet
+**Customer app**
+- Product catalog, search, categories, product details
+- Cart and promo codes
+- Phone login with 
+- Multiple saved addresses (Home, Work, Other), each pinned on a map and restricted to the delivery zone
+- Ordering with a delivery time slot (morning, afternoon, evening), order tracking and history
+- Ratings and reviews on delivered orders
+
+**Admin panel**
+- Order management and status updates, with a map link to the customer's location
+- **New-order alerts:** sound, browser notification (click to open the order) and a pending counter in the tab title
+- Product and stock management, including image upload from your computer and low-stock alerts
+- Promo code management and customer reviews
+
+**Security**
+- Prices, stock and promo discounts are always calculated server-side
+- Delivery zone is validated server-side
+- JWT authentication, with rate limiting on OTP and admin login attempts
+
+## Prerequisites
+- Node.js 20+
+- Docker (for PostgreSQL)
+- Flutter 3.x
+
+## Getting started
 
 ### 1. API
 ```bash
 cd qofti_back
-cp .env.example .env   
+cp .env.example .env     # then fill in the values
 docker compose up -d
 npm install
-npm run dev
+npm run dev              # http://localhost:3000
 ```
-Base de données (PowerShell) :
+
+Set up the database (PowerShell):
 ```powershell
 Get-Content schema.sql | docker exec -i qofti-db psql -U qofti -d qofti
 Get-ChildItem migrations\*.sql | Sort-Object Name | ForEach-Object {
   Get-Content -LiteralPath $_.FullName | docker exec -i qofti-db psql -U qofti -d qofti
 }
 ```
-### 2. Admin
+
+Main `.env` variables: `DATABASE_URL`, `JWT_SECRET`, `ADMIN_PASSWORD`, `PORT`.
+
+### 2. Admin panel
 ```bash
 cd qofti_admin
 npm install
-npm run dev     # http://localhost:5173
+npm run dev              # http://localhost:5173
 ```
-### 3. Application
+Log in with the `ADMIN_PASSWORD` from your `.env`. Allow browser notifications and keep the tab open to receive new-order alerts.
+
+### 3. Mobile app
 ```bash
 cd qofti_front
 flutter pub get
 flutter run -d chrome
 ```
+In development, the OTP code is printed in the API console.
+
+## Roadmap
+- Push notifications for customers (Firebase)
+- Clients and Drivers pages in the admin panel
+- One-tap reorder
+- Production deployment (HTTPS, persistent storage for images)
+
+## Author
+Built by **Aouini Alee**.
