@@ -76,6 +76,19 @@ flutter run -d chrome
 ```
 In development, the OTP code is printed in the API console.
 
+## Screenshots
+
+### Mobile app
+<p align="center">
+  <img src="docs/screenshots/home.jpeg" width="190" alt="Home" />
+  <img src="docs/screenshots/products.jpeg" width="190" alt="Products" />
+  <img src="docs/screenshots/panier.jpeg" width="190" alt="Cart" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/map.jpeg" width="190" alt="Delivery location" />
+  <img src="docs/screenshots/orders.jpeg" width="190" alt="Order tracking" />
+</p>
+
 ## Roadmap
 - Push notifications for customers (Firebase)
 - Clients and Drivers pages in the admin panel
