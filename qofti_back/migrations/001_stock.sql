@@ -1,0 +1,5 @@
+ALTER TABLE products
+  ADD COLUMN IF NOT EXISTS stock_kg NUMERIC(8,2) NOT NULL DEFAULT 0 CHECK (stock_kg >= 0),
+  ADD COLUMN IF NOT EXISTS low_stock_kg NUMERIC(8,2) NOT NULL DEFAULT 5;
+
+UPDATE products SET stock_kg = 50 WHERE stock_kg = 0;

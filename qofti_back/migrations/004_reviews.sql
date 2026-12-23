@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS reviews (
+  id SERIAL PRIMARY KEY,
+  order_id INT NOT NULL UNIQUE REFERENCES orders(id) ON DELETE CASCADE,
+  user_id INT NOT NULL REFERENCES users(id),
+  rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  comment TEXT,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
