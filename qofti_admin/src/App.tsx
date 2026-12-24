@@ -1,11 +1,9 @@
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate, Link } from 'react-router-dom'
 import {
-  Bike, LayoutDashboard, LogOut, Package, Plus, Settings, ShoppingBag, Users, Leaf, Star, Tag
+  Bike, LayoutDashboard, LogOut, Package, Plus, Settings, ShoppingBag, Users, Star, Tag
 } from 'lucide-react'
-// 2. import page
 import Reviews from './pages/Reviews'
 import Promos from './pages/Promos'
-
 import { useAuth } from './auth'
 import { useNewOrderAlert, useOrders } from './hooks'
 import Dashboard from './pages/Dashboard'
@@ -45,12 +43,9 @@ function Shell() {
     <div className="shell">
       <aside className="side">
         <div className="brand">
-          <div className="logo"><Leaf size={20} /></div>
-          <div>
-            <strong>Qofti</strong>
-            <div className="mut">Espace Admin</div>
-          </div>
-        </div>
+  <img src="/logo_qofti.jpeg" alt="Qofti" className="brand-logo" />
+  <div className="mut">Espace Admin</div>
+</div>
         <nav>
           {link('/', 'Tableau de bord', LayoutDashboard, undefined, true)}
           {link('/orders', 'Commandes', ShoppingBag, pending)}
