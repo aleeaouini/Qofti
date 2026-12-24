@@ -1,5 +1,7 @@
 #  Qofti
-
+<p align="center">
+  <img src="docs/logo_qofti.jpeg" width="200" alt="Qofti logo" />
+</p>
 A mobile app for delivering **fresh fruits and vegetables** in Jedaida, Tunisia.
 Payment is cash on delivery.
 
@@ -86,6 +88,16 @@ flutter run -d chrome
 <p align="center">
   <img src="docs/screenshots/map.jpeg" width="190" alt="Delivery location" />
   <img src="docs/screenshots/orders.jpeg" width="190" alt="Order tracking" />
+</p>
+
+### Admin panel
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" width="420" alt="Dashboard" />
+  <img src="docs/screenshots/commands.png" width="420" alt="Orders" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/product.png" width="420" alt="Products and stock" />
+  <img src="docs/screenshots/codes.png" width="420" alt="Promo codes" />
 </p>
 
 ## Roadmap
