@@ -1,6 +1,6 @@
 #  Qofti
 <p align="center">
-  <img src="docs/logo_qofti.jpeg" width="200" alt="Qofti logo" />
+  <img src="docs/screenshots/logo.jpeg" width="200" alt="Qofti logo" />
 </p>
 A mobile app for delivering **fresh fruits and vegetables** in Jedaida, Tunisia.
 Payment is cash on delivery.
